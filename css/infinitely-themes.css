@@ -1,0 +1,10 @@
+/* Theme: main | Mode: dark (Default) */
+:root,
+[data-theme="main"],
+:root[data-mode="dark"],
+[data-theme="main"][data-mode="dark"] {
+  --colors-primary: #2563eb;
+  --colors-main: #020617;
+  --colors-secondary: #0f172a;
+  --colors-tertiary: #1e293b;
+}
