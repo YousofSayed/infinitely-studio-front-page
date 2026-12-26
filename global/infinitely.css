@@ -28,7 +28,11 @@ body:not(:has([data-gjs-type="wrapper"])) [v-cloak] {
     width: 100%;
   }
 
- 
+  infinitely-svg {
+    /* display: inline-block; */
+    width: fit-content;
+    height: fit-content;
+  }
 
   .row {
     min-height: 75px;
@@ -51,7 +55,7 @@ body:not(:has([data-gjs-type="wrapper"])) [v-cloak] {
     padding: 10px;
   } */
 
-   .section {
+  .section {
     /* padding: 10px; */
     width: 100%;
     display: flex;
@@ -70,7 +74,6 @@ body:not(:has([data-gjs-type="wrapper"])) [v-cloak] {
     width: fit-content;
   }
 
-
   /* Container Class */
   .inf-container {
     /* height: 100%; */
@@ -79,7 +82,9 @@ body:not(:has([data-gjs-type="wrapper"])) [v-cloak] {
     flex-direction: column;
   }
 
-  .section > * , .inf-block > *  , .inf-container > * {
+  .section > *,
+  .inf-block > *,
+  .inf-container > * {
     flex-shrink: 0;
     flex-grow: 0;
   }
