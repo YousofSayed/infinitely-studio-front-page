@@ -2969,7 +2969,7 @@ name:'infinitely'
 
     osOf(name) {
       const n = String(name || '').toLowerCase();
-      if (n.endsWith('.exe') || n.indexOf('win') !== -1 || n.indexOf('windows') !== -1) return 'windows';
+      if (n.endsWith('.exe') || n.indexOf('win') !== -1 || n.indexOf('windows') !== -1 || (n.endsWith('.zip') && (n.indexOf('setup') !== -1 || n.indexOf('portable') !== -1))) return 'windows';
       if (n.endsWith('.dmg') || n.indexOf('mac') !== -1 || n.indexOf('darwin') !== -1) return 'macos';
       if (n.endsWith('.appimage') || n.endsWith('.deb') || n.endsWith('.rpm') || n.endsWith('.snap') || n.indexOf('linux') !== -1) return 'linux';
       return '';
@@ -3048,13 +3048,13 @@ name:'infinitely'
         const defaultDmg = dmgs.find((a) => this.archOf(a.name) === '');
         if (armDmg) push('macOS — Apple Silicon', 'For M-series Macs (M1–M4)', armDmg, true);
         if (x64Dmg) push('macOS — Intel', 'For Intel-based Macs', x64Dmg);
-        if (!armDmg && !x64Dmg && defaultDmg) push('macOS Installer', 'Universal or default build', defaultDmg, true);
+        if (!armDmg && !x64Dmg && defaultDmg) push('macOS — Apple Silicon', 'For M-series Macs (M1–M4)', defaultDmg, true);
         const armZip = zips.find((a) => this.archOf(a.name) === 'arm64');
         const x64Zip = zips.find((a) => this.archOf(a.name) === 'x64');
         const defaultZip = zips.find((a) => this.archOf(a.name) === '');
         if (armZip) push('macOS Portable — Apple Silicon', 'Drag to Applications · no installer', armZip);
         if (x64Zip) push('macOS Portable — Intel', 'Drag to Applications · no installer', x64Zip);
-        if (!armZip && !x64Zip && defaultZip) push('macOS Portable', 'Drag to Applications · no installer', defaultZip);
+        if (!armZip && !x64Zip && defaultZip) push('macOS Portable — Apple Silicon', 'Drag to Applications · no installer', defaultZip);
       }
 
       if (platform === 'linux') {
@@ -3247,7 +3247,7 @@ name:'infinitely'
             </div>
 
             
-            <div id="ixtfsmli" draggable="true" v-if="os === 'mac'" class="mt-7" data-gjs-type="block">
+            <div id="ixtfsmli" draggable="true" v-if="os === 'macos' && macArchToggleAvailable()" class="mt-7" data-gjs-type="block">
               <p class="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500" data-gjs-type="text">Choose your Mac chip</p>
               <div id="i8xks8si" draggable="true" role="radiogroup" aria-label="Choose your Mac chip" class="inline-flex rounded-full border border-slate-800 bg-slate-950/70 p-1 no-drop" data-gjs-type="block">
                 <button id="ib2fkax5" draggable="true" type="button" v-on:click="macArch = 'arm64'" v-bind:aria-pressed="macArch === 'arm64' ? 'true' : 'false'" v-bind:class="macArch === 'arm64' ? 'bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-[0_0_24px_-8px_rgba(59,130,246,0.6)]' : 'text-slate-400 hover:text-white'" class="rounded-full px-5 py-2 text-[13px] font-medium transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60" data-gjs-tagName="button" data-gjs-type="text" data-gjs-tagname="button">Apple Silicon</button>
@@ -3326,7 +3326,10 @@ name:'infinitely'
 
       
       <div id="i4op6exc" draggable="true" role="tablist" aria-label="Download platform" class="flex flex-wrap gap-2 border-b border-slate-800 px-6 py-4 sm:px-7" data-gjs-type="block">
-        <template id="i5xki2tm" draggable="true" v-for="p in platforms()" class="drop" data-gjs-tagName="template" data-gjs-type="default" data-gjs-tagname="template"></template>
+        <button type="button" v-for="p in platforms()" v-bind:key="p.id" role="tab" v-bind:id="'inf-tab-' + p.id" v-bind:aria-selected="activePlatform === p.id ? 'true' : 'false'" v-bind:aria-controls="'inf-panel-' + p.id" v-on:click="activePlatform = p.id" v-bind:class="activePlatform === p.id ? 'border-blue-400/40 bg-blue-400/10 text-white' : 'border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-600 hover:text-white'" class="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60" data-gjs-type="default">
+            ${ p.label }
+            <span class="rounded-full bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-slate-400">${ countFor(p.id) }</span>
+          </button>
       </div>
 
       
